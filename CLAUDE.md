@@ -21,8 +21,9 @@ npm run preview  # preview the production build
 
 ## Architecture
 
-- **`src/pages/`** — routes. English at the root (`index`, `services`, `expertise`, `about`, `contact`, `privacy`),
-  French mirrors under `src/pages/fr/`. Astro `build.format: 'file'` emits clean `foo.html` URLs for GitHub Pages.
+- **`src/pages/`** — routes. English at the root (`index`, `services`, `finance`, `formations`, `accompagnement`,
+  `expertise`, `about`, `contact`, `privacy`), French mirrors under `src/pages/fr/`. `/finance` is the second
+  front door, for financial institutions (plan: `.agents/plans/finance-ai.plan.md`). Astro `build.format: 'file'` emits clean `foo.html` URLs for GitHub Pages.
 - **`src/content/perspective/<lang>/*.md`** — the editorial section behind `/perspective` (EN) and
   `/fr/perspective` (FR), typed by `src/content.config.ts`. One Markdown file per article per locale.
   Both locales are required (see Conventions); each carries its own `slug` plus the counterpart's
@@ -47,7 +48,9 @@ The previous jQuery 1.7.1 single-page site is preserved under **`legacy/`** for 
 - Keep EN and FR pages in sync when editing copy. This includes `/perspective` articles: every post
   ships in both locales, with `slug`/`altSlug` pointing at each other.
 - The header nav is at its width limit at 7 entries (`text-base`/`lg:gap-6`, desktop row only from
-  `lg`). Adding an eighth means shortening labels or moving something to the footer.
+  `lg`). Adding an eighth means shortening labels or moving something to the footer. **AI Adoption**
+  (`/accompagnement`) moved to the footer (`footer.links` in `src/i18n/ui.ts`) on 2026-12-05 to make room
+  for **Finance**; it is still linked from Services.
 - **External links** opening in a new tab must carry `rel="noopener noreferrer"`.
 
 ## Voice — write for a company owner, not an AI engineer
@@ -74,6 +77,13 @@ is no more legible to a business owner than "RAG" is — and since the founder's
 background is now a headline credential, it has to be readable. Translate to *consequence*,
 not instrument: "calculer le prix et le risque de produits financiers complexes, sur de
 l'argent réel, où une erreur se voit le jour même".
+
+**Exception — `/finance` and everything under it.** Those pages are written for banks, insurers and
+investment funds, who speak the finance vocabulary: swaps, DV01, SABR, XVA, model validation, ISDA may
+be used as is. The AI half of the rule still holds there — no "RAG", "agentic", "in production"; say
+what the assistant does. Clients are never named on these pages ("banks, insurers and investment
+funds"), and nothing about the NitroX library may claim more than its roadmap has delivered (see the
+plan).
 
 **Do not trade specificity for simplicity** — they are different axes. Keep the concrete facts
 (École Polytechnique X 88, Paribas and Commerzbank, EDHEC and SKEMA); simplify the *words*

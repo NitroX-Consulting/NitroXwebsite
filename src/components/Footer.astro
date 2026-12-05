@@ -36,7 +36,10 @@ const year = 2026;
   <div class="border-t border-token">
     <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <span>© {year} {SITE.name}. {t.footer.rights}</span>
-      <a href={t.footer.privacy.href} class="hover:text-primary">{t.footer.privacy.label}</a>
+      <div class="flex flex-wrap gap-4">
+        {t.footer.links.map((link) => <a href={link.href} class="hover:text-primary">{link.label}</a>)}
+        <a href={t.footer.privacy.href} class="hover:text-primary">{t.footer.privacy.label}</a>
+      </div>
     </div>
   </div>
 </footer>
