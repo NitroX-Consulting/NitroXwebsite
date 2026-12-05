@@ -85,7 +85,19 @@ validation) is allowed because that reader speaks it. AI jargon is still transla
 1. ✅ **PR 1 — Skeleton** (#25, merged 2026-12-05): `/finance` hub (EN+FR), nav change, footer, `CLAUDE.md` voice exception.
 2. **PR 2 — The three offer pages** (`feat/finance-offers`) (EN+FR), with the LearnFormula class list.
 3. **PR 3 — Homepage two-door split** + founder-paragraph link + Expertise/About cross-links.
-4. **PR 4 (later) — `/finance/open-source`**, unlocked by library Phase 5; links to the docs site.
+4. **PR 4 — `/finance/open-source`** (#28), built ahead of launch and **gated**:
+   `src/data/open-source.ts` → `live: false` keeps it out of production builds, the sitemap
+   and every link; `npm run dev` still serves it for preview. **Launch** = set `live: true`,
+   fill `repoUrl` (and `docsUrl`), re-check each claim against the public repo.
+
+### Open-source scope (operator, 2026-12-05)
+
+The website presents the first public release as **the IRS curve stripper, swaps (IRS and
+OIS) and inflation** — "only these for now". Options/vol, credit, Hull-White exotics and the
+Excel add-in are explicitly not in it. ⚠ This is narrower than the library roadmap's
+2026-11-29 addendum ("everything, Track B"): `nitrox_xll/docs/plans/roadmap-to-open-source.md`
+and RFC 002 should be brought in line before Phase 5, or this page will describe a different
+release from the one the repo ships.
 
 Each PR is previewed locally (`npm run dev`) before merge.
 
