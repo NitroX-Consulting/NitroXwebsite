@@ -4,6 +4,12 @@ import Hero from '~/components/Hero.astro';
 import Section from '~/components/Section.astro';
 import Features from '~/components/Features.astro';
 import CTA from '~/components/CTA.astro';
+import { openSource } from '~/data/open-source';
+
+// Shown only once the library repo is public (src/data/open-source.ts).
+const openSourceLink = openSource.live
+  ? '<br /><a href="/finance/open-source" class="text-primary hover:underline">The rates core is open source →</a>'
+  : '';
 
 /*
   /finance/quant-risk. Library claims are limited to what its roadmap supports today
@@ -62,7 +68,7 @@ const proof = [
   {
     title: 'We wrote our own',
     description:
-      'A C++ interest-rate and credit derivatives pricing library with 160 Excel worksheet functions, licensed to clients. Curves, swaps, options, credit — the same ground we review for you.',
+      'A C++ interest-rate and credit derivatives pricing library with 160 Excel worksheet functions, licensed to clients. Curves, swaps, options, credit — the same ground we review for you.' + openSourceLink,
     icon: 'tabler:books',
   },
   {
