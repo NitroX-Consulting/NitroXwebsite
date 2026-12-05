@@ -191,4 +191,36 @@
     font-weight: 650;
     background-color: var(--surface);
   }
+
+  /* Library documentation (/finance/open-source/docs): .prose-nx plus what technical
+     docs need and articles do not — ordered lists, inline code and code blocks.
+     Code blocks are highlighted by Astro's built-in Shiki (inline colours). */
+  .prose-docs ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .prose-docs ol > li {
+    margin-top: 0.6em;
+  }
+  .prose-docs h4 {
+    margin-top: 1.5em;
+    font-weight: 600;
+  }
+  .prose-docs :not(pre) > code {
+    border-radius: 0.3rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.1em 0.35em;
+    font-size: 0.875em;
+  }
+  .prose-docs pre {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .prose-docs pre code {
+    font-size: inherit;
+  }
 }
