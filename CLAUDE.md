@@ -52,10 +52,13 @@ The previous jQuery 1.7.1 single-page site is preserved under **`legacy/`** for 
   (`/accompagnement`) moved to the footer (`footer.links` in `src/i18n/ui.ts`) on 2026-12-05 to make room
   for **Finance**; it is still linked from Services.
 - **External links** opening in a new tab must carry `rel="noopener noreferrer"`.
-- **Library docs are English only and are copies.** `/finance/open-source/docs/*` renders
-  `src/content/library-docs/`, which `scripts/sync-library-docs.mjs <library-checkout> --ref <tag>`
-  copies from the NitroX library's `docs/user/` (the source of truth). Never edit the copies:
-  fix the library, then re-sync from a release tag in a PR. The EN/FR rule does not apply to
+- **Library docs are English only and never committed here.** `/finance/open-source/docs/*` renders
+  `src/content/library-docs/*.md` (gitignored), which the deploy workflow fills at build time by
+  checking out the PUBLIC library repo named in `library-docs.config.json` and running
+  `scripts/sync-library-docs.mjs`. This repo is public and the library is private until launch,
+  so committing a copy would publish it early. To preview locally, run the script against your
+  own checkout (`node scripts/sync-library-docs.mjs ../nitrox_xll --ref origin/master`). Fix docs in
+  the library's `docs/user/`, never here. The EN/FR rule does not apply to
   them; the French open-source page links to the English docs. Both the docs and
   `/finance/open-source` are gated by `live` in `src/data/open-source.ts` (built by `npm run dev`
   only until the library repo is public).
