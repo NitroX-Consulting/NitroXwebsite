@@ -9,7 +9,8 @@ import Hero from '~/components/Hero.astro';
 import Section from '~/components/Section.astro';
 import Features from '~/components/Features.astro';
 import CTA from '~/components/CTA.astro';
-import { openSource, openSourcePageEnabled } from '~/data/open-source';
+import { getCollection } from 'astro:content';
+import { openSource, openSourcePageEnabled, DOCS_BASE } from '~/data/open-source';
 
 export function getStaticPaths() {
   return openSourcePageEnabled ? [{ params: { gated: 'open-source' } }] : [];
@@ -81,9 +82,12 @@ const trust = [
   },
 ];
 
+// Docs are rendered on this site from the library's docs/user (src/content/library-docs).
+const hasDocs = (await getCollection('libraryDocs')).length > 0;
+
 const actions = [
   ...(openSource.repoUrl ? [{ label: 'Voir sur GitHub', href: openSource.repoUrl, variant: 'primary' as const }] : []),
-  ...(openSource.docsUrl ? [{ label: 'Lire la documentation', href: openSource.docsUrl, variant: 'ghost' as const }] : []),
+  ...(hasDocs ? [{ label: 'Lire la documentation (EN)', href: DOCS_BASE, variant: 'ghost' as const }] : []),
   { label: 'Réserver 30 minutes', href: '/fr/contact', variant: (openSource.repoUrl ? 'ghost' : 'primary') as 'ghost' | 'primary' },
 ];
 ---

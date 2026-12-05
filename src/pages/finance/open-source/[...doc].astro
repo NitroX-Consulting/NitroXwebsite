@@ -1,0 +1,102 @@
+---
+/*
+  /finance/open-source/docs and /finance/open-source/docs/<chapter> — the library's
+  user documentation, rendered from src/content/library-docs (copies of the library's
+  docs/user/*.md, made by scripts/sync-library-docs.mjs). English only.
+
+  Gated with the open-source page (src/data/open-source.ts): generated in `npm run dev`,
+  or once `openSource.live` is true — never before the repo is public.
+*/
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '~/layouts/Layout.astro';
+import { openSource, openSourcePageEnabled, DOCS_BASE } from '~/data/open-source';
+
+type Doc = CollectionEntry<'libraryDocs'>;
+
+const hrefOf = (d: Doc) => (d.id === 'index' ? DOCS_BASE : `${DOCS_BASE}/${d.id}`);
+
+export async function getStaticPaths() {
+  if (!openSourcePageEnabled) return [];
+  const docs = (await getCollection('libraryDocs')).sort((a, b) => a.data.order - b.data.order);
+  return docs.map((doc, i) => ({
+    // Rest param: 'docs' for the index, 'docs/<id>' for a chapter.
+    params: { doc: doc.id === 'index' ? 'docs' : `docs/${doc.id}` },
+    props: { doc, docs, prev: docs[i - 1], next: docs[i + 1] },
+  }));
+}
+
+interface Props {
+  doc: Doc;
+  docs: Doc[];
+  prev?: Doc;
+  next?: Doc;
+}
+const { doc, docs, prev, next } = Astro.props;
+const { Content } = await render(doc);
+const editUrl =
+  openSource.repoUrl && doc.data.sourceFile
+    ? `${openSource.repoUrl}/blob/${openSource.docsRef}/docs/user/${doc.data.sourceFile}`
+    : null;
+const path = hrefOf(doc);
+---
+
+<Layout
+  title={`${doc.data.title} — NitroX library docs`}
+  description={doc.data.description}
+  lang="en"
+  path={path}
+  altPath="/fr/finance/open-source"
+>
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[14rem_1fr] lg:py-16">
+    {/* Chapter list: a collapsible block on small screens, a sticky sidebar from lg. */}
+    <nav aria-label="Documentation" class="lg:sticky lg:top-24 lg:self-start">
+      <details class="rounded-xl border border-token bg-surface p-4 lg:border-0 lg:bg-transparent lg:p-0" open>
+        <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wider text-primary lg:pointer-events-none lg:list-none">
+          NitroX library docs
+        </summary>
+        <ul class="mt-3 space-y-1 text-sm">
+          {
+            docs.map((d) => (
+              <li>
+                <a
+                  href={hrefOf(d)}
+                  aria-current={d.id === doc.id ? 'page' : undefined}
+                  class={`block rounded-md px-2 py-1.5 ${d.id === doc.id ? 'bg-primary/10 font-medium text-primary' : 'text-muted hover:text-primary'}`}
+                >
+                  {d.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/finance/open-source" class="mt-4 block px-2 text-sm text-muted hover:text-primary">← About the library</a>
+      </details>
+    </nav>
+
+    <article class="min-w-0 max-w-[46rem]">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary">Documentation</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-balance">{doc.data.title}</h1>
+      <p class="mt-4 text-lg text-muted">{doc.data.description}</p>
+
+      <div class="prose-nx prose-docs mt-10">
+        <Content />
+      </div>
+
+      <div class="mt-12 flex flex-col gap-3 border-t border-token pt-6 text-sm sm:flex-row sm:justify-between">
+        {prev ? <a href={hrefOf(prev)} class="text-muted hover:text-primary">← {prev.data.title}</a> : <span />}
+        {next && <a href={hrefOf(next)} class="text-muted hover:text-primary sm:text-right">{next.data.title} →</a>}
+      </div>
+
+      <p class="mt-8 text-xs text-muted">
+        {doc.data.syncedFrom && <>From the library at {doc.data.syncedFrom}. </>}
+        {
+          editUrl && (
+            <a href={editUrl} target="_blank" rel="noopener noreferrer" class="hover:text-primary">
+              Edit this page on GitHub
+            </a>
+          )
+        }
+      </p>
+    </article>
+  </div>
+</Layout>
