@@ -1,0 +1,115 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+
+/*
+  /finance/quant-risk. Library claims are limited to what its roadmap supports today
+  (plan §6): no "maintained", "64-bit", "modern toolchain", "open source" until those ship.
+*/
+
+const problems = [
+  {
+    title: 'Models nobody independent has looked at',
+    description:
+      'Pricing and risk models built by the desk, validated by the desk. It holds until a regulator, an auditor or a bad day asks the question.',
+    icon: 'tabler:eye-off',
+  },
+  {
+    title: 'Code and workbooks one person understands',
+    description:
+      'Legacy C++ or Excel that prices a real book. The author has moved on, and every change is a risk.',
+    icon: 'tabler:lock-code',
+  },
+  {
+    title: 'Projects stuck between quants and IT',
+    description:
+      'A regulatory requirement that needs both a model and a system, and two teams who describe it differently.',
+    icon: 'tabler:arrows-split',
+  },
+];
+
+const offers = [
+  {
+    title: 'Pricing and model validation',
+    description:
+      'Independent review of pricing models — rates, credit, options and volatility (SABR), inflation: independent re-implementation, benchmarks, limits of use, and documentation your model-risk function can file.',
+    icon: 'tabler:math-function',
+  },
+  {
+    title: 'Independent risk audit',
+    description:
+      'Sensitivities, VaR, limits and P&amp;L explain, checked end to end — from market data and curve construction to the number on the risk report.',
+    icon: 'tabler:zoom-check',
+  },
+  {
+    title: 'Regulatory implementation',
+    description:
+      'Turning a requirement into a specification, data and working code — the translation between the risk, quant and IT teams done by one person who speaks all three.',
+    icon: 'tabler:gavel',
+  },
+  {
+    title: 'Rates and credit libraries',
+    description:
+      'Curve construction, swap and credit pricing, Excel add-ins — new builds, reviews, and bringing legacy C++ and spreadsheet code back under control.',
+    icon: 'tabler:code',
+  },
+];
+
+const proof = [
+  {
+    title: 'We wrote our own',
+    description:
+      'A C++ interest-rate and credit derivatives pricing library with 160 Excel worksheet functions, licensed to clients. Curves, swaps, options, credit — the same ground we review for you.',
+    icon: 'tabler:books',
+  },
+  {
+    title: 'We ran the desks',
+    description:
+      'Commodity and energy options, FX, then head of the swaps desk and of the CDS desk at Paribas and Commerzbank; then chief risk officer of an investment fund in London.',
+    icon: 'tabler:building-bank',
+  },
+];
+---
+
+<Layout
+  title="Quant & risk consulting"
+  description="Independent pricing and model validation, risk audit, regulatory implementation and rates and credit library work for banks, insurers and investment funds."
+  lang="en"
+  path="/finance/quant-risk"
+>
+  <Hero
+    tagline="Quant & risk consulting"
+    title="Models you can defend — to your risk committee and to your regulator."
+    subtitle="Modelling, risk audit and regulatory implementation for banks, insurers and investment funds since 2001, by a former head of swaps and chief risk officer."
+    actions={[
+      { label: 'Book 30 minutes', href: '/contact', variant: 'primary' },
+      { label: 'All finance services', href: '/finance', variant: 'ghost' },
+    ]}
+  />
+
+  <Section tagline="The problem" title="Where model risk actually lives">
+    <Features items={problems} columns={3} />
+  </Section>
+
+  <Section
+    surface
+    tagline="What we do"
+    title="Four engagements"
+    subtitle="Scoped to the question you need answered, delivered by the person who scoped it."
+  >
+    <Features items={offers} columns={2} />
+  </Section>
+
+  <Section tagline="Why us" title="Built it, traded it, risk-managed it">
+    <Features items={proof} columns={2} />
+  </Section>
+
+  <CTA
+    title="Have a model you are not sure about?"
+    subtitle="Thirty minutes to describe it. We will tell you honestly what a review would involve. No commitment and no charge."
+    actions={[{ label: 'Book 30 minutes', href: '/contact', variant: 'primary' }]}
+  />
+</Layout>

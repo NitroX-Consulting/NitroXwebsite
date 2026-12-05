@@ -1,0 +1,144 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+
+// /finance/ai — finance vocabulary allowed, AI jargon translated (CLAUDE.md, Voice exception).
+
+const problems = [
+  {
+    title: 'Reading',
+    description:
+      'Term sheets, prospectuses, ISDA and CSA documentation, regulatory texts. Your best analysts spend hours finding the three clauses that matter.',
+    icon: 'tabler:file-search',
+  },
+  {
+    title: 'Reporting',
+    description:
+      'Daily risk reports, regulatory returns, investment-committee packs: the numbers come from systems, the commentary is still written by hand, every time.',
+    icon: 'tabler:report-analytics',
+  },
+  {
+    title: 'Watching',
+    description:
+      'Markets, issuers, counterparties, regulators. Monitoring is everyone’s job and nobody’s, until something is missed.',
+    icon: 'tabler:news',
+  },
+];
+
+const uses = [
+  {
+    title: 'Term sheets and prospectuses',
+    description:
+      'Key terms — payoff, barriers, call dates, triggers, fallbacks — pulled into a booking checklist, and mismatches with the booked trade flagged before they become a P&amp;L surprise.',
+    icon: 'tabler:file-text',
+  },
+  {
+    title: 'ISDA and CSA questions',
+    description:
+      '“What is our threshold and minimum transfer amount with this counterparty, and which collateral is eligible?” — answered in seconds, with the clause quoted.',
+    icon: 'tabler:file-certificate',
+  },
+  {
+    title: 'Regulatory change',
+    description:
+      'What changed between two versions of a guideline, which of your procedures it touches, and a first draft of the gap analysis for your compliance team.',
+    icon: 'tabler:scale',
+  },
+  {
+    title: 'Risk and regulatory reporting',
+    description:
+      'A first draft of the commentary from the numbers themselves: why DV01 or VaR moved, desk by desk, ready for a risk manager to review and sign.',
+    icon: 'tabler:chart-dots',
+  },
+  {
+    title: 'Research and market monitoring',
+    description:
+      'A morning briefing on your positions, names and curves, with every item linked to its source — so it can be checked, not just trusted.',
+    icon: 'tabler:sun',
+  },
+  {
+    title: 'Spreadsheet-heavy workflows',
+    description:
+      'The copy-paste between systems and workbooks — reconciliations, data pulls, recurring checks — done automatically, with a report of what was done and what did not match.',
+    icon: 'tabler:table',
+  },
+];
+
+const governance = [
+  {
+    title: 'Every answer has a source',
+    description:
+      'The assistant quotes the clause, the page or the data it relied on. If it cannot point to one, it says so.',
+    icon: 'tabler:quote',
+  },
+  {
+    title: 'A human signs off',
+    description:
+      'The assistant drafts, checks and prepares. Decisions, bookings and submissions stay with your people.',
+    icon: 'tabler:user-check',
+  },
+  {
+    title: 'Your data stays in the EU',
+    description:
+      'Hosting in the European Union under GDPR, access limited to who needs it, every action recorded and checkable.',
+    icon: 'tabler:shield-check',
+  },
+  {
+    title: 'Treated like a model',
+    description:
+      'Documented, tested and reviewed the way your model-risk framework expects a model to be — by people who have done model validation.',
+    icon: 'tabler:clipboard-check',
+  },
+];
+---
+
+<Layout
+  title="AI for finance"
+  description="AI assistants for banks, insurers and investment funds: term sheets, ISDA documentation, regulatory change, risk reporting and market monitoring — with sources, sign-off and EU hosting."
+  lang="en"
+  path="/finance/ai"
+>
+  <Hero
+    tagline="AI for finance"
+    title="Assistants that read what your analysts read."
+    subtitle="Built by someone who has run trading desks and a risk function — so the assistant knows what a CSA threshold is, and why the answer has to be traceable."
+    actions={[
+      { label: 'Book 30 minutes', href: '/contact', variant: 'primary' },
+      { label: 'All finance services', href: '/finance', variant: 'ghost' },
+    ]}
+  />
+
+  <Section
+    tagline="Where the hours go"
+    title="Skilled people, doing work a machine could prepare"
+    subtitle="In every bank, insurer and fund we know, the same three activities eat the week."
+  >
+    <Features items={problems} columns={3} />
+  </Section>
+
+  <Section
+    surface
+    tagline="What we build"
+    title="Six places AI pays off in finance"
+    subtitle="Each one starts from a document or a number you already have, and ends with something a professional reviews in minutes instead of producing in hours."
+  >
+    <Features items={uses} columns={3} />
+  </Section>
+
+  <Section
+    tagline="Control"
+    title="Built for a regulated environment"
+    subtitle="The questions your risk and compliance teams will ask, answered before they ask them."
+  >
+    <Features items={governance} columns={2} />
+  </Section>
+
+  <CTA
+    title="Which documents eat your week?"
+    subtitle="Tell us in thirty minutes. If AI is not the right answer, we will say so. No commitment and no charge."
+    actions={[{ label: 'Book 30 minutes', href: '/contact', variant: 'primary' }]}
+  />
+</Layout>

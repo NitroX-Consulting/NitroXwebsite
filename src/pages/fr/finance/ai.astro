@@ -1,0 +1,144 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+
+// /fr/finance/ai — vocabulaire financier autorisé, jargon IA traduit (CLAUDE.md, exception Voice).
+
+const problems = [
+  {
+    title: 'Lire',
+    description:
+      'Term sheets, prospectus, documentation ISDA et CSA, textes réglementaires. Vos meilleurs analystes passent des heures à trouver les trois clauses qui comptent.',
+    icon: 'tabler:file-search',
+  },
+  {
+    title: 'Rendre compte',
+    description:
+      'Rapports de risque quotidiens, états réglementaires, dossiers de comité d’investissement : les chiffres viennent des systèmes, le commentaire s’écrit encore à la main, à chaque fois.',
+    icon: 'tabler:report-analytics',
+  },
+  {
+    title: 'Surveiller',
+    description:
+      'Marchés, émetteurs, contreparties, régulateurs. La veille est le travail de tout le monde et de personne, jusqu’au jour où quelque chose est manqué.',
+    icon: 'tabler:news',
+  },
+];
+
+const uses = [
+  {
+    title: 'Term sheets et prospectus',
+    description:
+      'Les termes clés — payoff, barrières, dates de rappel, déclencheurs, clauses de repli — repris dans une checklist de booking, et les écarts avec l’opération bookée signalés avant de devenir une surprise de P&amp;L.',
+    icon: 'tabler:file-text',
+  },
+  {
+    title: 'Questions ISDA et CSA',
+    description:
+      '« Quel est notre seuil et notre montant minimum de transfert avec cette contrepartie, et quel collatéral est éligible ? » — la réponse en quelques secondes, clause citée.',
+    icon: 'tabler:file-certificate',
+  },
+  {
+    title: 'Évolutions réglementaires',
+    description:
+      'Ce qui a changé entre deux versions d’une ligne directrice, quelles procédures internes sont touchées, et un premier jet de l’analyse d’écart pour votre conformité.',
+    icon: 'tabler:scale',
+  },
+  {
+    title: 'Reporting de risque et réglementaire',
+    description:
+      'Un premier jet du commentaire à partir des chiffres eux-mêmes : pourquoi la DV01 ou la VaR a bougé, desk par desk, prêt à être relu et signé par un risk manager.',
+    icon: 'tabler:chart-dots',
+  },
+  {
+    title: 'Recherche et veille de marché',
+    description:
+      'Un point du matin sur vos positions, vos noms et vos courbes, chaque élément relié à sa source — pour être vérifié, pas seulement cru.',
+    icon: 'tabler:sun',
+  },
+  {
+    title: 'Processus sur tableurs',
+    description:
+      'Les copier-coller entre systèmes et classeurs — rapprochements, extractions, contrôles récurrents — faits automatiquement, avec un compte rendu de ce qui a été fait et de ce qui ne concorde pas.',
+    icon: 'tabler:table',
+  },
+];
+
+const governance = [
+  {
+    title: 'Chaque réponse a une source',
+    description:
+      'L’assistant cite la clause, la page ou la donnée sur laquelle il s’appuie. S’il ne peut pas en citer une, il le dit.',
+    icon: 'tabler:quote',
+  },
+  {
+    title: 'Un humain valide',
+    description:
+      'L’assistant prépare, vérifie et rédige. Les décisions, les bookings et les déclarations restent entre les mains de vos équipes.',
+    icon: 'tabler:user-check',
+  },
+  {
+    title: 'Vos données restent dans l’UE',
+    description:
+      'Hébergement dans l’Union européenne sous RGPD, accès limité à qui en a besoin, chaque action enregistrée et vérifiable.',
+    icon: 'tabler:shield-check',
+  },
+  {
+    title: 'Traité comme un modèle',
+    description:
+      'Documenté, testé et revu comme votre cadre de risque de modèle l’exige d’un modèle — par des gens qui ont fait de la validation de modèles.',
+    icon: 'tabler:clipboard-check',
+  },
+];
+---
+
+<Layout
+  title="L’IA pour la finance"
+  description="Des assistants IA pour les banques, assureurs et fonds d’investissement : term sheets, documentation ISDA, évolutions réglementaires, reporting de risque et veille de marché — avec sources, validation humaine et hébergement dans l’UE."
+  lang="fr"
+  path="/finance/ai"
+>
+  <Hero
+    tagline="L’IA pour la finance"
+    title="Des assistants qui lisent ce que lisent vos analystes."
+    subtitle="Construits par quelqu’un qui a tenu des desks de trading et une direction des risques — l’assistant sait ce qu’est un seuil de CSA, et pourquoi la réponse doit être traçable."
+    actions={[
+      { label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' },
+      { label: 'Toute l’offre finance', href: '/fr/finance', variant: 'ghost' },
+    ]}
+  />
+
+  <Section
+    tagline="Où passent les heures"
+    title="Des experts qui font un travail qu’une machine pourrait préparer"
+    subtitle="Dans chaque banque, assureur et fonds que nous connaissons, les trois mêmes activités dévorent la semaine."
+  >
+    <Features items={problems} columns={3} />
+  </Section>
+
+  <Section
+    surface
+    tagline="Ce que nous construisons"
+    title="Six endroits où l’IA paie en finance"
+    subtitle="Chacun part d’un document ou d’un chiffre que vous avez déjà, et aboutit à quelque chose qu’un professionnel relit en quelques minutes au lieu de le produire en quelques heures."
+  >
+    <Features items={uses} columns={3} />
+  </Section>
+
+  <Section
+    tagline="Maîtrise"
+    title="Pensé pour un environnement réglementé"
+    subtitle="Les questions que poseront vos équipes risques et conformité, traitées avant qu’elles ne les posent."
+  >
+    <Features items={governance} columns={2} />
+  </Section>
+
+  <CTA
+    title="Quels documents dévorent votre semaine ?"
+    subtitle="Dites-le-nous en trente minutes. Si l’IA n’est pas la bonne réponse, nous vous le dirons. Sans engagement et sans frais."
+    actions={[{ label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' }]}
+  />
+</Layout>
