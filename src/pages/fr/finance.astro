@@ -1,0 +1,154 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+
+/*
+  Page Finance — la deuxième porte d’entrée (plan : .agents/plans/finance-ai.plan.md).
+  Lecteur : banques, assureurs, fonds d’investissement. Le vocabulaire financier est
+  autorisé ici (CLAUDE.md, exception « Voice ») ; le jargon IA reste traduit.
+  Aucun client n’est nommé. Les trois pages d’offre arrivent dans la PR 2 — d’ici là
+  les cartes ci-dessous ne portent pas de lien.
+*/
+
+const problems = [
+  {
+    title: 'Des équipes IA qui ne connaissent pas le métier',
+    description:
+      'Un prestataire IA généraliste passe des semaines à apprendre ce qu’est un term sheet, une DV01 ou un appel de marge — et le résultat est une démo qui n’arrive jamais jusqu’au desk.',
+    icon: 'tabler:message-question',
+  },
+  {
+    title: 'Un book qui tourne sur des tableurs',
+    description:
+      'Valorisation, risque et explication du P&amp;L vivent dans des classeurs qu’une seule personne comprend. Personne n’ose y toucher, et tout le monde en dépend.',
+    icon: 'tabler:table-alias',
+  },
+  {
+    title: 'Une réglementation qui ne cesse de croître',
+    description:
+      'Reporting, documentation et validation des modèles absorbent vos meilleurs éléments — du temps pris sur le travail qui rapporte.',
+    icon: 'tabler:file-certificate',
+  },
+];
+
+const offers = [
+  {
+    title: 'L’IA pour la finance',
+    description:
+      'Des assistants qui lisent term sheets, prospectus, documentation ISDA et textes réglementaires, préparent vos reportings de risque et réglementaires et assurent votre veille de marché — chaque réponse renvoyant à sa source.',
+    icon: 'tabler:brain',
+  },
+  {
+    title: 'Conseil quantitatif et risques',
+    description:
+      'Valorisation et validation de modèles, audit de risque indépendant, mise en conformité réglementaire, bibliothèques de taux et de crédit — par quelqu’un qui a tenu les desks que ces modèles servent.',
+    icon: 'tabler:chart-candle',
+  },
+  {
+    title: 'Formation en finance',
+    description:
+      'Courbes de taux et risque de taux, valorisation d’options et grecques, acteurs et produits des marchés financiers — trois formations en ligne sur LearnFormula, ou un programme sur mesure pour vos équipes.',
+    icon: 'tabler:school',
+  },
+];
+
+const proof = [
+  {
+    title: 'Dix ans en salle de marché',
+    description:
+      'Paribas et Commerzbank, Paris et Londres : options sur matières premières et énergie, puis change, puis responsable du desk swaps et du desk CDS. Ensuite directeur des risques d’un fonds d’investissement à Londres.',
+    icon: 'tabler:building-bank',
+  },
+  {
+    title: 'Une bibliothèque de valorisation, écrite et licenciée',
+    description:
+      'Une bibliothèque C++ de valorisation de dérivés de taux et de crédit, avec 160 fonctions Excel, licenciée à des clients.',
+    icon: 'tabler:code',
+  },
+  {
+    title: 'Des systèmes qui tournent sur de l’argent réel',
+    description:
+      'Directeur technique de deux plateformes financières — gestion actif-passif bancaire, puis évaluation du risque fiscal. Aujourd’hui, des systèmes d’IA construits et exploités en interne, à commencer par NitroxBrain.',
+    icon: 'tabler:server-cog',
+  },
+  {
+    title: 'Enseigner ce que nous pratiquons',
+    description:
+      'La finance et le risque enseignés à l’EDHEC et à SKEMA, et trois formations en ligne sur LearnFormula. École Polytechnique (X 88).',
+    icon: 'tabler:certificate',
+  },
+];
+
+const how = [
+  {
+    title: 'Une réponse honnête d’abord',
+    description:
+      'Si l’IA n’est pas la bonne réponse à votre problème, nous vous le dirons — avant que vous ne dépensiez quoi que ce soit.',
+    icon: 'tabler:route',
+  },
+  {
+    title: 'Vos données restent les vôtres',
+    description:
+      'Hébergement dans l’Union européenne sous RGPD, accès limité à qui en a besoin, chaque action enregistrée et vérifiable — les garde-fous que votre conformité demandera.',
+    icon: 'tabler:shield-check',
+  },
+  {
+    title: 'Un seul interlocuteur, de bout en bout',
+    description:
+      'La personne qui cadre votre projet est celle qui le construit. Pas de passage de relais entre une équipe commerciale et une équipe de réalisation.',
+    icon: 'tabler:user-check',
+  },
+];
+---
+
+<Layout
+  title="Finance"
+  description="Expertise IA et quantitative pour les banques, assureurs et fonds d’investissement : l’IA pour la finance, conseil quantitatif et risques, et formation en finance — par un ancien trader et directeur des risques."
+  lang="fr"
+  path="/finance"
+>
+  <Hero
+    tagline="Pour les banques, assureurs et fonds d’investissement"
+    title="L’expertise des marchés et l’IA, dans les mêmes mains."
+    subtitle="Une IA construite par quelqu’un qui sait ce qu’est un swap, et un travail quantitatif fait par quelqu’un qui a tenu le desk. Dix ans en salle de marché chez Paribas et Commerzbank, puis le risque, puis la technologie."
+    actions={[{ label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' }]}
+  />
+
+  <Section
+    tagline="Le problème"
+    title="La finance a besoin de l’IA. L’IA ne comprend pas pleinement la finance."
+    subtitle="La plupart des établissements avec qui nous parlons sont coincés entre deux types d’experts qui ne parlent pas la même langue."
+  >
+    <Features items={problems} columns={3} />
+  </Section>
+
+  <Section
+    surface
+    tagline="Notre offre"
+    title="Trois façons de travailler avec les établissements financiers"
+    subtitle="D’un assistant que vos analystes utilisent tous les jours, à un regard indépendant sur vos modèles, jusqu’à des équipes qui comprennent les produits dont elles gèrent le risque."
+  >
+    <Features items={offers} columns={3} />
+  </Section>
+
+  <Section
+    tagline="Qui vous accompagne"
+    title="Olivier Moreau, fondateur"
+    subtitle="Trente-cinq ans entre les marchés, le risque et le logiciel — pour des banques, des assureurs et des fonds d’investissement depuis 2001."
+  >
+    <Features items={proof} columns={2} />
+  </Section>
+
+  <Section surface tagline="Notre méthode" title="Pensé pour un environnement réglementé">
+    <Features items={how} columns={3} />
+  </Section>
+
+  <CTA
+    title="Trente minutes avec quelqu’un qui a fait le métier."
+    subtitle="Dites-nous où l’IA ou un modèle vous fait perdre du temps. Sans engagement et sans frais."
+    actions={[{ label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' }]}
+  />
+</Layout>

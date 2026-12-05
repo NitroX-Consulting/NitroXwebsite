@@ -18,6 +18,8 @@ interface Strings {
     rights: string;
     contact: string;
     privacy: NavItem;
+    /** Secondary pages reachable from the footer only (header nav is capped at 7 entries). */
+    links: NavItem[];
   };
 }
 
@@ -29,8 +31,8 @@ export const ui: Record<Lang, Strings> = {
     nav: [
       { label: 'Home', href: '/' },
       { label: 'Services', href: '/services' },
+      { label: 'Finance', href: '/finance' },
       { label: 'Training', href: '/formations' },
-      { label: 'AI Adoption', href: '/accompagnement' },
       { label: 'Expertise', href: '/expertise' },
       { label: 'Perspective', href: '/perspective' },
       { label: 'About', href: '/about' },
@@ -43,14 +45,15 @@ export const ui: Record<Lang, Strings> = {
       rights: 'All rights reserved.',
       contact: 'Contact us',
       privacy: { label: 'Privacy', href: '/privacy' },
+      links: [{ label: 'AI Adoption', href: '/accompagnement' }],
     },
   },
   fr: {
     nav: [
       { label: 'Accueil', href: '/fr' },
       { label: 'Services', href: '/fr/services' },
+      { label: 'Finance', href: '/fr/finance' },
       { label: 'Formations', href: '/fr/formations' },
-      { label: 'Accompagnement', href: '/fr/accompagnement' },
       { label: 'Expertise', href: '/fr/expertise' },
       { label: 'Point de vue', href: '/fr/perspective' },
       { label: 'À propos', href: '/fr/about' },
@@ -63,6 +66,7 @@ export const ui: Record<Lang, Strings> = {
       rights: 'Tous droits réservés.',
       contact: 'Nous contacter',
       privacy: { label: 'Confidentialité', href: '/fr/privacy' },
+      links: [{ label: 'Accompagnement', href: '/fr/accompagnement' }],
     },
   },
 };

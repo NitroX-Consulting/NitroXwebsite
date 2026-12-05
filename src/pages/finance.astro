@@ -1,0 +1,154 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+
+/*
+  Finance hub — the second front door (plan: .agents/plans/finance-ai.plan.md).
+  Reader: banks, insurers, investment funds. Finance vocabulary is allowed here
+  (CLAUDE.md, "Voice" exception); AI jargon is still translated.
+  Clients are never named. The three offer pages arrive in PR 2 — until then the
+  cards below carry no links, so nothing points at a 404.
+*/
+
+const problems = [
+  {
+    title: 'AI teams that do not know the business',
+    description:
+      'A generic AI vendor spends weeks learning what a term sheet, a DV01 or a margin call is — and the result is a demo that never reaches the desk.',
+    icon: 'tabler:message-question',
+  },
+  {
+    title: 'A book that runs on spreadsheets',
+    description:
+      'Pricing, risk and P&amp;L explain living in workbooks that one person understands. Nobody dares touch them, and everybody depends on them.',
+    icon: 'tabler:table-alias',
+  },
+  {
+    title: 'Regulation that keeps growing',
+    description:
+      'Reporting, model documentation and validation absorb your best people — time taken from the work that earns money.',
+    icon: 'tabler:file-certificate',
+  },
+];
+
+const offers = [
+  {
+    title: 'AI for finance',
+    description:
+      'Assistants that read term sheets, prospectuses, ISDA documentation and regulatory texts, prepare risk and regulatory reports, and run your market monitoring — with every answer traceable to its source.',
+    icon: 'tabler:brain',
+  },
+  {
+    title: 'Quant & risk consulting',
+    description:
+      'Pricing and model validation, independent risk audit, regulatory implementation, and rates and credit library work — by someone who has run the desks the models serve.',
+    icon: 'tabler:chart-candle',
+  },
+  {
+    title: 'Finance training',
+    description:
+      'Yield curves and rates risk, option pricing and the Greeks, the players and products of financial markets — three online classes on LearnFormula, or a bespoke programme for your teams.',
+    icon: 'tabler:school',
+  },
+];
+
+const proof = [
+  {
+    title: 'Ten years on the trading floor',
+    description:
+      'Paribas and Commerzbank, Paris and London: commodity and energy options, then FX, then head of the swaps desk and of the CDS desk. Then chief risk officer of an investment fund in London.',
+    icon: 'tabler:building-bank',
+  },
+  {
+    title: 'A pricing library, written and licensed',
+    description:
+      'A C++ interest-rate and credit derivatives pricing library with 160 Excel worksheet functions, licensed to clients.',
+    icon: 'tabler:code',
+  },
+  {
+    title: 'Systems that run on real money',
+    description:
+      'CTO of two financial platforms — bank asset-liability management, then tax-risk assessment. Today, AI systems built and run in-house, starting with NitroxBrain.',
+    icon: 'tabler:server-cog',
+  },
+  {
+    title: 'Teaching what we practise',
+    description:
+      'Finance and risk taught at EDHEC and SKEMA, and three online classes on LearnFormula. École Polytechnique (X 88).',
+    icon: 'tabler:certificate',
+  },
+];
+
+const how = [
+  {
+    title: 'An honest answer first',
+    description:
+      'If AI is not the right answer to your problem, we will tell you — before you spend anything.',
+    icon: 'tabler:route',
+  },
+  {
+    title: 'Your data stays yours',
+    description:
+      'Hosting in the European Union under GDPR, access limited to who needs it, and every action recorded and checkable — the controls your compliance team will ask for.',
+    icon: 'tabler:shield-check',
+  },
+  {
+    title: 'One person, end to end',
+    description:
+      'The person who scopes your project is the person who builds it. No hand-off between a sales team and a delivery team.',
+    icon: 'tabler:user-check',
+  },
+];
+---
+
+<Layout
+  title="Finance"
+  description="AI and quantitative expertise for banks, insurers and investment funds: AI for finance, quant and risk consulting, and finance training — from a former trader and chief risk officer."
+  lang="en"
+  path="/finance"
+>
+  <Hero
+    tagline="For banks, insurers and investment funds"
+    title="Markets expertise and AI, from the same hands."
+    subtitle="AI built by someone who knows what a swap is, and quant work from someone who has run the desk. Ten years on the Paribas and Commerzbank trading floors, then risk, then technology."
+    actions={[{ label: 'Book 30 minutes', href: '/contact', variant: 'primary' }]}
+  />
+
+  <Section
+    tagline="The problem"
+    title="Finance needs AI. AI does not fully understand finance."
+    subtitle="Most firms we talk to are stuck between two kinds of expert who do not speak each other’s language."
+  >
+    <Features items={problems} columns={3} />
+  </Section>
+
+  <Section
+    surface
+    tagline="What we offer"
+    title="Three ways we work with financial institutions"
+    subtitle="From an assistant your analysts use every day, to an independent look at your models, to teams that understand the products they risk-manage."
+  >
+    <Features items={offers} columns={3} />
+  </Section>
+
+  <Section
+    tagline="Who you work with"
+    title="Olivier Moreau, founder"
+    subtitle="Thirty-five years across markets, risk and software — for banks, insurers and investment funds since 2001."
+  >
+    <Features items={proof} columns={2} />
+  </Section>
+
+  <Section surface tagline="How we work" title="Built for a regulated environment">
+    <Features items={how} columns={3} />
+  </Section>
+
+  <CTA
+    title="Thirty minutes with someone who has done the job."
+    subtitle="Tell us where AI or a model is costing you time. No commitment and no charge."
+    actions={[{ label: 'Book 30 minutes', href: '/contact', variant: 'primary' }]}
+  />
+</Layout>
