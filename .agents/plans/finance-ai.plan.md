@@ -83,9 +83,9 @@ validation) is allowed because that reader speaks it. AI jargon is still transla
 ## 7. Delivery (PR-first, `npm run build` green each time)
 
 1. ✅ **PR 1 — Skeleton** (#25, merged 2026-12-05): `/finance` hub (EN+FR), nav change, footer, `CLAUDE.md` voice exception.
-2. **PR 2 — The three offer pages** (`feat/finance-offers`) (EN+FR), with the LearnFormula class list.
-3. **PR 3 — Homepage two-door split** + founder-paragraph link + Expertise/About cross-links.
-4. **PR 4 — `/finance/open-source`** (#28), built ahead of launch and **gated**:
+2. ✅ **PR 2 — The three offer pages** (#26, merged 2026-12-05) (EN+FR), with the LearnFormula class list.
+3. ✅ **PR 3 — Homepage two-door split** (#27, merged 2026-12-05) + founder-paragraph link + Expertise/About cross-links.
+4. ✅ **PR 4 — `/finance/open-source`** (#28, merged 2026-12-05), built ahead of launch and **gated**:
    `src/data/open-source.ts` → `live: false` keeps it out of production builds, the sitemap
    and every link; `npm run dev` still serves it for preview. **Launch** = set `live: true`,
    fill `repoUrl` (and `docsUrl`), re-check each claim against the public repo.
