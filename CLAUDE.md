@@ -58,8 +58,8 @@ The previous jQuery 1.7.1 single-page site is preserved under **`legacy/`** for 
   `src/content/library-docs/*.md` (gitignored), which the deploy workflow fills at build time by
   checking out the PUBLIC library repo named in `library-docs.config.json` and running
   `scripts/sync-library-docs.mjs`. The library (`NitroX-Consulting/nitrox`, BSD-3) went public on
-  2026-12-05; the deploy fetches `ref` (`main` until the first release tag, then the tag), so docs
-  change on the site only when the site redeploys. To preview locally, run the script against a
+  2026-12-05; the deploy fetches `ref` (the release tag, `v1.0.0`), so bump it at each library
+  release. To preview locally, run the script against a
   checkout (`node scripts/sync-library-docs.mjs ../nitrox --ref origin/main`). Fix docs in
   the library's `docs/user/`, never here. The EN/FR rule does not apply to
   them; the French open-source page links to the English docs. Both the docs and
