@@ -45,7 +45,10 @@ export const ui: Record<Lang, Strings> = {
       rights: 'All rights reserved.',
       contact: 'Contact us',
       privacy: { label: 'Privacy', href: '/privacy' },
-      links: [{ label: 'AI Adoption', href: '/accompagnement' }],
+      links: [
+        { label: 'AI Adoption', href: '/accompagnement' },
+        { label: 'Open source', href: '/finance/open-source' },
+      ],
     },
   },
   fr: {
@@ -66,7 +69,10 @@ export const ui: Record<Lang, Strings> = {
       rights: 'Tous droits réservés.',
       contact: 'Nous contacter',
       privacy: { label: 'Confidentialité', href: '/fr/privacy' },
-      links: [{ label: 'Accompagnement', href: '/fr/accompagnement' }],
+      links: [
+        { label: 'Accompagnement', href: '/fr/accompagnement' },
+        { label: 'Open source', href: '/fr/finance/open-source' },
+      ],
     },
   },
 };
