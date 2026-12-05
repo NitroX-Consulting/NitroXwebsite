@@ -83,8 +83,8 @@ validation) is allowed because that reader speaks it. AI jargon is still transla
 ## 7. Delivery (PR-first, `npm run build` green each time)
 
 1. ✅ **PR 1 — Skeleton** (#25, merged 2026-12-05): `/finance` hub (EN+FR), nav change, footer, `CLAUDE.md` voice exception.
-2. **PR 2 — The three offer pages** (`feat/finance-offers`) (EN+FR), with the LearnFormula class list.
-3. **PR 3 — Homepage two-door split** + founder-paragraph link + Expertise/About cross-links.
+2. ✅ **PR 2 — The three offer pages** (#26, merged 2026-12-05) (EN+FR), with the LearnFormula class list.
+3. **PR 3 — Homepage two-door split** (`feat/finance-homepage`) + founder-paragraph link + Expertise/About cross-links.
 4. **PR 4 (later) — `/finance/open-source`**, unlocked by library Phase 5; links to the docs site.
 
 Each PR is previewed locally (`npm run dev`) before merge.
