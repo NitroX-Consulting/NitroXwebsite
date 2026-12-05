@@ -1,5 +1,5 @@
 {
-  "_comment": "Where the deploy workflow fetches the NitroX library user docs (docs/user/*.md) from, at build time. ref is main until the first release tag exists; then set it to the tag so the site documents a fixed release. See CLAUDE.md.",
+  "_comment": "Where the deploy workflow fetches the NitroX library user docs (docs/user/*.md) from, at build time. ref is the release tag, so the site documents a fixed release; bump it at each release. See CLAUDE.md.",
   "repository": "NitroX-Consulting/nitrox",
-  "ref": "main"
+  "ref": "v1.0.0"
 }

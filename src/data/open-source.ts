@@ -10,7 +10,8 @@
 // page against the published repo, then merge.
 //
 // Scope (operator, 2026-12-05): the first public release is the IRS curve stripper, swaps
-// (IRS and OIS) and inflation. Options/vol, credit, exotics and the Excel add-in are out.
+// (IRS and OIS), inflation, portfolio risk and the Excel add-in (prebuilt NitroX.xll on each
+// GitHub release, v1.0.0 on 2026-12-05). Options/vol, credit and exotics are out.
 
 import libraryDocs from '../../library-docs.config.json';
 
@@ -24,6 +25,8 @@ export const openSource = {
   /** Branch or tag the "Edit on GitHub" links point at. */
   docsRef: libraryDocs.ref,
   licence: 'BSD-3-Clause',
+  /** The latest GitHub release, which carries the prebuilt 64-bit NitroX.xll. */
+  releaseUrl: libraryRepository ? `https://github.com/${libraryRepository}/releases/latest` : null,
 };
 
 /** Whether the page should be generated in this build. */

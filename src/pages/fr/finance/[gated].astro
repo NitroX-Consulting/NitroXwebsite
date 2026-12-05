@@ -55,6 +55,33 @@ const contents = [
   },
 ];
 
+const excel = [
+  {
+    title: 'Prêt à charger',
+    description:
+      'Un <code>NitroX.xll</code> 64 bits précompilé dans chaque release GitHub, avec sa somme SHA-256. Ouvrez-le dans Excel et les fonctions sont là — sans compilateur ni SDK.',
+    icon: 'tabler:download',
+  },
+  {
+    title: 'Courbes, swaps et risques dans les cellules',
+    description:
+      'Construire des courbes, valoriser des swaps, les regrouper en portefeuilles et lire la DV01 par cotation d’entrée — en fonctions de feuille de calcul, comme on travaille sur un desk.',
+    icon: 'tabler:table',
+  },
+  {
+    title: 'Un classeur de démonstration',
+    description:
+      'Un classeur USD : courbes SOFR et CPI US, un petit portefeuille de swaps, sa revalorisation et ses risques par maturité. Généré par un script Python, chaque donnée est traçable.',
+    icon: 'tabler:file-spreadsheet',
+  },
+  {
+    title: 'Le même moteur que le C++',
+    description:
+      'L’add-in appelle la bibliothèque elle-même, et les tests pilotent courbes, swaps, OIS et inflation à travers la même couche de fonctions.',
+    icon: 'tabler:link',
+  },
+];
+
 const trust = [
   {
     title: 'Chaque cotation se revalorise',
@@ -86,7 +113,8 @@ const trust = [
 const hasDocs = (await getCollection('libraryDocs')).length > 0;
 
 const actions = [
-  ...(openSource.repoUrl ? [{ label: 'Voir sur GitHub', href: openSource.repoUrl, variant: 'primary' as const }] : []),
+  ...(openSource.releaseUrl ? [{ label: 'Télécharger l’add-in Excel', href: openSource.releaseUrl, variant: 'primary' as const }] : []),
+  ...(openSource.repoUrl ? [{ label: 'Voir sur GitHub', href: openSource.repoUrl, variant: 'ghost' as const }] : []),
   ...(hasDocs ? [{ label: 'Lire la documentation (EN)', href: DOCS_BASE, variant: 'ghost' as const }] : []),
   { label: 'Réserver 30 minutes', href: '/fr/contact', variant: (openSource.repoUrl ? 'ghost' : 'primary') as 'ghost' | 'primary' },
 ];
@@ -94,14 +122,14 @@ const actions = [
 
 <Layout
   title="Open source — la bibliothèque de taux NitroX"
-  description="La bibliothèque de taux NitroX, en open source sous licence BSD-3 : construction multi-courbes IBOR/OIS, valorisation de swaps IRS et OIS et inflation, en C++20 portable."
+  description="La bibliothèque de taux NitroX, en open source sous licence BSD-3 : construction multi-courbes IBOR/OIS, valorisation de swaps IRS et OIS et inflation, en C++20 portable et sous forme d’add-in Excel prêt à l’emploi."
   lang="fr"
   path="/finance/open-source"
 >
   <Hero
     tagline="Open source"
-    title="Notre construction de courbes et notre valorisation de swaps, en open source."
-    subtitle="Le cœur taux de la bibliothèque NitroX — construction multi-courbes IBOR et OIS, swaps IRS et OIS, et inflation — publié sous licence BSD-3. Écrit par un ancien responsable du desk swaps, en C++20 portable."
+    title="Notre construction de courbes et notre valorisation de swaps, en open source — en C++ et dans Excel."
+    subtitle="Le cœur taux de la bibliothèque NitroX — construction multi-courbes IBOR et OIS, swaps IRS et OIS, et inflation — publié sous licence BSD-3, avec un add-in Excel prêt à l’emploi. Écrit par un ancien responsable du desk swaps, en C++20 portable."
     actions={actions}
   />
 
@@ -112,12 +140,24 @@ const actions = [
   >
     <Features items={contents} columns={3} />
     <p class="mt-8 max-w-3xl text-muted">
-      Cette publication couvre uniquement les taux et l’inflation. Options et volatilité, crédit, exotiques
-      Hull-White et l’add-in Excel n’en font pas partie.
+      Cette publication couvre uniquement les taux et l’inflation. Options et volatilité, crédit et exotiques
+      Hull-White n’en font pas partie.
     </p>
   </Section>
 
-  <Section surface tagline="Faite pour être vérifiée" title="Du code que vous pouvez lire et contrôler">
+  <Section surface tagline="Add-in Excel" title="Toute la bibliothèque, dans Excel" subtitle="Pas seulement une bibliothèque C++ : l’add-in met la construction de courbes, la valorisation de swaps et les risques dans un tableur, pour les traders, les risk managers et les validateurs de modèles qui y travaillent.">
+    <Features items={excel} columns={2} />
+    {
+      openSource.releaseUrl && (
+        <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          <a href={openSource.releaseUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Télécharger NitroX.xll →</a>
+          {hasDocs && <a href="/finance/open-source/docs/getting-started#building-the-excel-add-in" class="font-medium text-primary hover:underline">Le compiler vous-même (EN) →</a>}
+        </p>
+      )
+    }
+  </Section>
+
+  <Section tagline="Faite pour être vérifiée" title="Du code que vous pouvez lire et contrôler">
     <Features items={trust} columns={2} />
   </Section>
 
