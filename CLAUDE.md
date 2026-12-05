@@ -50,7 +50,9 @@ The previous jQuery 1.7.1 single-page site is preserved under **`legacy/`** for 
 - The header nav is at its width limit at 7 entries (`text-base`/`lg:gap-6`, desktop row only from
   `lg`). Adding an eighth means shortening labels or moving something to the footer. **AI Adoption**
   (`/accompagnement`) moved to the footer (`footer.links` in `src/i18n/ui.ts`) on 2026-12-05 to make room
-  for **Finance**; it is still linked from Services.
+  for **Finance**; it is still linked from Services. On the same day **Training** (`/formations`) left the
+  nav for the footer, replaced by **Library** (`/finance/open-source`); it is still linked from the
+  homepage and Services.
 - **External links** opening in a new tab must carry `rel="noopener noreferrer"`.
 - **Library docs are English only and never committed here.** `/finance/open-source/docs/*` renders
   `src/content/library-docs/*.md` (gitignored), which the deploy workflow fills at build time by
