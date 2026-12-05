@@ -1,0 +1,5 @@
+{
+  "_comment": "Where the deploy workflow fetches the NitroX library's user docs (docs/user/*.md) from, at build time. Leave repository null until the library repo is PUBLIC: while it is null, nothing is fetched and no docs are built. At launch: set repository (owner/name) and ref (the release tag), and set live: true in src/data/open-source.ts. See CLAUDE.md.",
+  "repository": null,
+  "ref": "v1.0.0"
+}

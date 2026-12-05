@@ -2,6 +2,11 @@
 dist/
 .astro/
 
+# NitroX library docs: fetched from the public library repo at deploy time
+# (library-docs.config.json), never committed here — this repo is public.
+src/content/library-docs/*.md
+.library-src/
+
 # dependencies
 node_modules/
 

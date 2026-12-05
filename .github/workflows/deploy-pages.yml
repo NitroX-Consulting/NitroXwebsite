@@ -24,6 +24,28 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # NitroX library user docs: fetched from the PUBLIC library repo at build time
+      # and never committed to this (public) repo. Skipped while
+      # library-docs.config.json has repository: null.
+      - name: Read library docs config
+        id: libdocs
+        run: |
+          echo "repository=$(node -p "require('./library-docs.config.json').repository || ''")" >> "$GITHUB_OUTPUT"
+          echo "ref=$(node -p "require('./library-docs.config.json').ref")" >> "$GITHUB_OUTPUT"
+      - name: Fetch library docs
+        if: steps.libdocs.outputs.repository != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.libdocs.outputs.repository }}
+          ref: ${{ steps.libdocs.outputs.ref }}
+          path: .library-src
+          sparse-checkout: docs/user
+      - name: Sync library docs
+        if: steps.libdocs.outputs.repository != ''
+        run: >-
+          node scripts/sync-library-docs.mjs .library-src
+          --label "${{ steps.libdocs.outputs.ref }}"
+          --repo-url "https://github.com/${{ steps.libdocs.outputs.repository }}"
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
