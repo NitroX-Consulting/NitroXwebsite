@@ -1,0 +1,91 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+import { financeCourses } from '~/data/finance-courses';
+
+const bespoke = [
+  {
+    title: 'On your products and systems',
+    description:
+      'Built around the instruments you actually trade and the tools your teams actually use — not a generic syllabus.',
+    icon: 'tabler:adjustments',
+  },
+  {
+    title: 'For every team around the book',
+    description:
+      'Front office, risk, finance, operations and IT — each one taught what it needs to understand about the same products.',
+    icon: 'tabler:users-group',
+  },
+  {
+    title: 'Finance and AI together',
+    description:
+      'Combine a markets module with hands-on AI training on your own documents and workflows.<br /><a href="/formations" class="text-primary hover:underline">Our AI training →</a>',
+    icon: 'tabler:brain',
+  },
+];
+---
+
+<Layout
+  title="Finance training"
+  description="Finance training by a former trader and chief risk officer: online classes on financial markets, yield curves and interest-rate risk, and option pricing, plus bespoke in-house programmes."
+  lang="en"
+  path="/finance/training"
+>
+  <Hero
+    tagline="Finance training"
+    title="Understand the products you trade, price and risk-manage."
+    subtitle="Taught by someone who traded them, built the systems that price them and ran the risk function — and who taught finance and risk at EDHEC and SKEMA."
+    actions={[
+      { label: 'Book 30 minutes', href: '/contact', variant: 'primary' },
+      { label: 'All finance services', href: '/finance', variant: 'ghost' },
+    ]}
+  />
+
+  <Section
+    tagline="Online classes"
+    title="Three classes on LearnFormula"
+    subtitle="Self-contained video courses, from how markets work to running an options book. Start any time."
+  >
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {
+        financeCourses.map((course) => (
+          <div class="flex flex-col rounded-xl border border-token bg-surface p-6 transition-colors hover:border-primary/50">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon name={course.icon} class="h-6 w-6" />
+            </div>
+            <h3 class="text-lg font-semibold">{course.title}</h3>
+            <p class="mt-1 text-sm font-medium text-primary">Online video course · {course.hours} h</p>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.outcome.en}</p>
+            <a
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              View the class on LearnFormula <Icon name="tabler:external-link" class="h-4 w-4" />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section
+    surface
+    tagline="In-house"
+    title="Bespoke programmes for your teams"
+    subtitle="On-site or remote, on your own cases rather than slideware."
+  >
+    <Features items={bespoke} columns={3} />
+  </Section>
+
+  <CTA
+    title="Training a team rather than one person?"
+    subtitle="Thirty minutes to tell us who needs to learn what. No commitment and no charge."
+    actions={[{ label: 'Book 30 minutes', href: '/contact', variant: 'primary' }]}
+  />
+</Layout>

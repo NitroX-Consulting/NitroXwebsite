@@ -1,0 +1,93 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+import { financeCourses } from '~/data/finance-courses';
+
+const hours = new Intl.NumberFormat('fr-FR');
+
+const bespoke = [
+  {
+    title: 'Sur vos produits et vos systèmes',
+    description:
+      'Construits autour des instruments que vous traitez vraiment et des outils que vos équipes utilisent vraiment — pas un programme générique.',
+    icon: 'tabler:adjustments',
+  },
+  {
+    title: 'Pour toutes les équipes autour du book',
+    description:
+      'Front office, risques, finance, back-office et informatique — chacun apprend ce qu’il doit comprendre des mêmes produits.',
+    icon: 'tabler:users-group',
+  },
+  {
+    title: 'Finance et IA ensemble',
+    description:
+      'Associez un module marchés à une formation IA concrète, sur vos propres documents et processus.<br /><a href="/fr/formations" class="text-primary hover:underline">Nos formations IA →</a>',
+    icon: 'tabler:brain',
+  },
+];
+---
+
+<Layout
+  title="Formation en finance"
+  description="Formations en finance par un ancien trader et directeur des risques : formations en ligne sur les marchés financiers, les courbes de taux et le risque de taux, et la valorisation d’options, plus des programmes sur mesure."
+  lang="fr"
+  path="/finance/training"
+>
+  <Hero
+    tagline="Formation en finance"
+    title="Comprendre les produits que vous traitez, valorisez et pilotez en risque."
+    subtitle="Par quelqu’un qui les a tradés, qui a construit les systèmes qui les valorisent et dirigé la fonction risques — et qui a enseigné la finance et le risque à l’EDHEC et à SKEMA."
+    actions={[
+      { label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' },
+      { label: 'Toute l’offre finance', href: '/fr/finance', variant: 'ghost' },
+    ]}
+  />
+
+  <Section
+    tagline="Formations en ligne"
+    title="Trois formations sur LearnFormula"
+    subtitle="Des cours vidéo autonomes, du fonctionnement des marchés à la gestion d’un book d’options. À commencer quand vous voulez."
+  >
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {
+        financeCourses.map((course) => (
+          <div class="flex flex-col rounded-xl border border-token bg-surface p-6 transition-colors hover:border-primary/50">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon name={course.icon} class="h-6 w-6" />
+            </div>
+            <h3 class="text-lg font-semibold" lang="en">{course.title}</h3>
+            <p class="mt-1 text-sm font-medium text-primary">Cours vidéo en ligne · {hours.format(course.hours)} h</p>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.outcome.fr}</p>
+            <a
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              Voir la formation sur LearnFormula <Icon name="tabler:external-link" class="h-4 w-4" />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section
+    surface
+    tagline="En intra"
+    title="Des programmes sur mesure pour vos équipes"
+    subtitle="Sur site ou à distance, sur vos propres cas plutôt que sur des diapositives."
+  >
+    <Features items={bespoke} columns={3} />
+  </Section>
+
+  <CTA
+    title="Vous formez une équipe plutôt qu’une personne ?"
+    subtitle="Trente minutes pour nous dire qui doit apprendre quoi. Sans engagement et sans frais."
+    actions={[{ label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' }]}
+  />
+</Layout>

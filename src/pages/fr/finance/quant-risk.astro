@@ -1,0 +1,115 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+
+/*
+  /fr/finance/quant-risk. Ce qui est dit de la bibliothèque se limite à ce que sa
+  feuille de route permet aujourd’hui (plan §6).
+*/
+
+const problems = [
+  {
+    title: 'Des modèles qu’aucun regard indépendant n’a vus',
+    description:
+      'Des modèles de valorisation et de risque construits par le desk, validés par le desk. Cela tient jusqu’à ce qu’un régulateur, un auditeur ou une mauvaise journée pose la question.',
+    icon: 'tabler:eye-off',
+  },
+  {
+    title: 'Du code et des classeurs qu’une seule personne comprend',
+    description:
+      'Du C++ ou de l’Excel historique qui valorise un vrai book. L’auteur est parti, et chaque modification est un risque.',
+    icon: 'tabler:lock-code',
+  },
+  {
+    title: 'Des projets bloqués entre quants et informatique',
+    description:
+      'Une exigence réglementaire qui demande à la fois un modèle et un système, et deux équipes qui ne la décrivent pas de la même façon.',
+    icon: 'tabler:arrows-split',
+  },
+];
+
+const offers = [
+  {
+    title: 'Valorisation et validation de modèles',
+    description:
+      'Revue indépendante de modèles de valorisation — taux, crédit, options et volatilité (SABR), inflation : réimplémentation indépendante, benchmarks, limites d’usage, et une documentation que votre fonction risque de modèle peut archiver.',
+    icon: 'tabler:math-function',
+  },
+  {
+    title: 'Audit de risque indépendant',
+    description:
+      'Sensibilités, VaR, limites et explication du P&amp;L, vérifiées de bout en bout — des données de marché et de la construction des courbes jusqu’au chiffre du rapport de risque.',
+    icon: 'tabler:zoom-check',
+  },
+  {
+    title: 'Mise en conformité réglementaire',
+    description:
+      'Transformer une exigence en spécification, en données et en code qui fonctionne — la traduction entre risques, quants et informatique, assurée par une seule personne qui parle les trois langues.',
+    icon: 'tabler:gavel',
+  },
+  {
+    title: 'Bibliothèques de taux et de crédit',
+    description:
+      'Construction de courbes, valorisation de swaps et de crédit, add-ins Excel — nouveaux développements, revues, et reprise en main de code C++ et de tableurs historiques.',
+    icon: 'tabler:code',
+  },
+];
+
+const proof = [
+  {
+    title: 'Nous avons écrit la nôtre',
+    description:
+      'Une bibliothèque C++ de valorisation de dérivés de taux et de crédit, avec 160 fonctions Excel, licenciée à des clients. Courbes, swaps, options, crédit — le terrain même que nous revoyons pour vous.',
+    icon: 'tabler:books',
+  },
+  {
+    title: 'Nous avons tenu les desks',
+    description:
+      'Options sur matières premières et énergie, change, puis responsable du desk swaps et du desk CDS chez Paribas et Commerzbank ; ensuite directeur des risques d’un fonds d’investissement à Londres.',
+    icon: 'tabler:building-bank',
+  },
+];
+---
+
+<Layout
+  title="Conseil quantitatif et risques"
+  description="Valorisation et validation de modèles indépendantes, audit de risque, mise en conformité réglementaire et bibliothèques de taux et de crédit pour les banques, assureurs et fonds d’investissement."
+  lang="fr"
+  path="/finance/quant-risk"
+>
+  <Hero
+    tagline="Conseil quantitatif et risques"
+    title="Des modèles que vous pouvez défendre — devant votre comité des risques et devant votre régulateur."
+    subtitle="Modélisation, audit de risque et mise en conformité réglementaire pour des banques, des assureurs et des fonds d’investissement depuis 2001, par un ancien responsable du desk swaps et directeur des risques."
+    actions={[
+      { label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' },
+      { label: 'Toute l’offre finance', href: '/fr/finance', variant: 'ghost' },
+    ]}
+  />
+
+  <Section tagline="Le problème" title="Là où vit vraiment le risque de modèle">
+    <Features items={problems} columns={3} />
+  </Section>
+
+  <Section
+    surface
+    tagline="Ce que nous faisons"
+    title="Quatre types de missions"
+    subtitle="Cadrées sur la question à laquelle vous devez répondre, réalisées par la personne qui les a cadrées."
+  >
+    <Features items={offers} columns={2} />
+  </Section>
+
+  <Section tagline="Pourquoi nous" title="Construit, tradé, piloté en risque">
+    <Features items={proof} columns={2} />
+  </Section>
+
+  <CTA
+    title="Un modèle dont vous n’êtes pas sûr ?"
+    subtitle="Trente minutes pour nous le décrire. Nous vous dirons honnêtement ce qu’impliquerait une revue. Sans engagement et sans frais."
+    actions={[{ label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' }]}
+  />
+</Layout>
