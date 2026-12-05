@@ -55,13 +55,13 @@ The previous jQuery 1.7.1 single-page site is preserved under **`legacy/`** for 
 - **Library docs are English only and never committed here.** `/finance/open-source/docs/*` renders
   `src/content/library-docs/*.md` (gitignored), which the deploy workflow fills at build time by
   checking out the PUBLIC library repo named in `library-docs.config.json` and running
-  `scripts/sync-library-docs.mjs`. This repo is public and the library is private until launch,
-  so committing a copy would publish it early. To preview locally, run the script against your
-  own checkout (`node scripts/sync-library-docs.mjs ../nitrox_xll --ref origin/master`). Fix docs in
+  `scripts/sync-library-docs.mjs`. The library (`NitroX-Consulting/nitrox`, BSD-3) went public on
+  2026-12-05; the deploy fetches `ref` (`main` until the first release tag, then the tag), so docs
+  change on the site only when the site redeploys. To preview locally, run the script against a
+  checkout (`node scripts/sync-library-docs.mjs ../nitrox --ref origin/main`). Fix docs in
   the library's `docs/user/`, never here. The EN/FR rule does not apply to
   them; the French open-source page links to the English docs. Both the docs and
-  `/finance/open-source` are gated by `live` in `src/data/open-source.ts` (built by `npm run dev`
-  only until the library repo is public).
+  `/finance/open-source` are gated by `live` in `src/data/open-source.ts` (now `true`).
 
 ## Voice — write for a company owner, not an AI engineer
 

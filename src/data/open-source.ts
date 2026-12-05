@@ -18,7 +18,7 @@ import libraryDocs from '../../library-docs.config.json';
 const libraryRepository = libraryDocs.repository as string | null;
 
 export const openSource = {
-  live: false,
+  live: true,
   /** From library-docs.config.json — one place for the repo and the release tag. */
   repoUrl: libraryRepository ? `https://github.com/${libraryRepository}` : null,
   /** Branch or tag the "Edit on GitHub" links point at. */
