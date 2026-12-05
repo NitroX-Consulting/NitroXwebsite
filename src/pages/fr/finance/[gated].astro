@@ -1,0 +1,135 @@
+---
+/*
+  /fr/finance/open-source — page soumise à un interrupteur (voir src/data/open-source.ts).
+  Route dynamique uniquement pour pouvoir l’exclure des builds de production :
+  générée par `npm run dev`, ou quand `openSource.live` vaut true, sinon rien.
+*/
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+import { openSource, openSourcePageEnabled } from '~/data/open-source';
+
+export function getStaticPaths() {
+  return openSourcePageEnabled ? [{ params: { gated: 'open-source' } }] : [];
+}
+
+const contents = [
+  {
+    title: 'Construction multi-courbes',
+    description:
+      'Courbes IBOR et OIS construites comme des formes, une courbe de financement par devise, et des index de projection actualisés sur le financement — calibrés sur des marges ou des swaps de base cross-currency.',
+    icon: 'tabler:chart-line',
+  },
+  {
+    title: 'Les instruments que vous cotez',
+    description:
+      'Dépôts (dont ON/TN/SN), FRA, futures, IRS, OIS, FRA OIS, OIS à dates libres, spreads de base inter-ténors, base cross-currency et marges de financement.',
+    icon: 'tabler:list-details',
+  },
+  {
+    title: 'Interpolation Hagan-West',
+    description:
+      'Interpolation monotone convexe par défaut : des forwards continus, sans les oscillations d’une spline cubique.',
+    icon: 'tabler:math-function',
+  },
+  {
+    title: 'Banques centrales et passages de date',
+    description:
+      'Des marches aux dates de réunion des banques centrales et des sauts d’une nuit aux fins de mois, de trimestre et d’année, pour que le court terme d’une courbe OIS ressemble au marché.',
+    icon: 'tabler:calendar-event',
+  },
+  {
+    title: 'Swaps : IRS et OIS',
+    description:
+      'Jambes fixes, variables et capitalisées au jour le jour, nominaux entamés et amortissables, jambes cross-currency avec marge — taux de swap, PV et PV01 à partir des courbes construites.',
+    icon: 'tabler:arrows-exchange',
+  },
+  {
+    title: 'Inflation',
+    description:
+      'Une courbe de CPI calibrée sur des swaps d’inflation zéro-coupon, avec décalage d’indice et saisonnalité mensuelle, valorisée sur les mêmes courbes de financement.',
+    icon: 'tabler:trending-up',
+  },
+];
+
+const trust = [
+  {
+    title: 'Chaque cotation se revalorise',
+    description:
+      'Après chaque construction, chaque instrument d’entrée est revalorisé et le plus grand résidu est publié. Une courbe qui ne restitue pas ses propres données est un bug.',
+    icon: 'tabler:circle-check',
+  },
+  {
+    title: 'Le modèle est documenté',
+    description:
+      'L’approche multi-courbes « forme + spread » est décrite, y compris là où elle diffère de la projection par ratio de facteurs d’actualisation (quelques points de base sur un forward OIS 3 mois) et pourquoi.',
+    icon: 'tabler:book',
+  },
+  {
+    title: 'C++20 portable',
+    description:
+      'C++20 standard et CMake, sans Boost, compilé et testé sous Linux (GCC, Clang) et Windows (MSVC).',
+    icon: 'tabler:code',
+  },
+  {
+    title: 'Licence BSD-3',
+    description:
+      'Utilisez-la, modifiez-la, intégrez-la dans un produit commercial. La même licence permissive qu’une bonne partie des bibliothèques quantitatives.',
+    icon: 'tabler:license',
+  },
+];
+
+const actions = [
+  ...(openSource.repoUrl ? [{ label: 'Voir sur GitHub', href: openSource.repoUrl, variant: 'primary' as const }] : []),
+  ...(openSource.docsUrl ? [{ label: 'Lire la documentation', href: openSource.docsUrl, variant: 'ghost' as const }] : []),
+  { label: 'Réserver 30 minutes', href: '/fr/contact', variant: (openSource.repoUrl ? 'ghost' : 'primary') as 'ghost' | 'primary' },
+];
+---
+
+<Layout
+  title="Open source — la bibliothèque de taux NitroX"
+  description="La bibliothèque de taux NitroX, en open source sous licence BSD-3 : construction multi-courbes IBOR/OIS, valorisation de swaps IRS et OIS et inflation, en C++20 portable."
+  lang="fr"
+  path="/finance/open-source"
+>
+  <Hero
+    tagline="Open source"
+    title="Notre construction de courbes et notre valorisation de swaps, en open source."
+    subtitle="Le cœur taux de la bibliothèque NitroX — construction multi-courbes IBOR et OIS, swaps IRS et OIS, et inflation — publié sous licence BSD-3. Écrit par un ancien responsable du desk swaps, en C++20 portable."
+    actions={actions}
+  />
+
+  <Section
+    tagline="Ce qu’elle contient"
+    title="Taux et inflation, de bout en bout"
+    subtitle="Des cotations de marché aux courbes d’actualisation et de projection, et des courbes aux prix et aux risques des swaps."
+  >
+    <Features items={contents} columns={3} />
+    <p class="mt-8 max-w-3xl text-muted">
+      Cette publication couvre uniquement les taux et l’inflation. Options et volatilité, crédit, exotiques
+      Hull-White et l’add-in Excel n’en font pas partie.
+    </p>
+  </Section>
+
+  <Section surface tagline="Faite pour être vérifiée" title="Du code que vous pouvez lire et contrôler">
+    <Features items={trust} columns={2} />
+  </Section>
+
+  <Section
+    tagline="Pourquoi nous la publions"
+    title="Une bibliothèque qu’on peut lire est une meilleure preuve que tout ce que nous pourrions en dire"
+    subtitle="Si vous avez besoin d’aide — paramétrage des courbes pour votre marché, intégration dans vos systèmes, ou validation indépendante face à vos propres outils — c’est un travail que nous faisons."
+  >
+    <p>
+      <a href="/fr/finance/quant-risk" class="font-medium text-primary hover:underline">Conseil quantitatif et risques →</a>
+    </p>
+  </Section>
+
+  <CTA
+    title="Vous l’utilisez, ou vous y pensez ?"
+    subtitle="Trente minutes pour parler de vos courbes et de vos swaps. Sans engagement et sans frais."
+    actions={[{ label: 'Réserver 30 minutes', href: '/fr/contact', variant: 'primary' }]}
+  />
+</Layout>

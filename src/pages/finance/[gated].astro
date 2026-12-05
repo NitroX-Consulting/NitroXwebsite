@@ -1,0 +1,138 @@
+---
+/*
+  /finance/open-source — gated page (see src/data/open-source.ts).
+
+  A dynamic route only so it can be left out of production builds: getStaticPaths
+  returns the page in `npm run dev`, or once `openSource.live` is true, and nothing
+  otherwise. Written for quants and developers: finance vocabulary allowed
+  (CLAUDE.md, Voice exception).
+*/
+import Layout from '~/layouts/Layout.astro';
+import Hero from '~/components/Hero.astro';
+import Section from '~/components/Section.astro';
+import Features from '~/components/Features.astro';
+import CTA from '~/components/CTA.astro';
+import { openSource, openSourcePageEnabled } from '~/data/open-source';
+
+export function getStaticPaths() {
+  return openSourcePageEnabled ? [{ params: { gated: 'open-source' } }] : [];
+}
+
+const contents = [
+  {
+    title: 'Multi-curve stripper',
+    description:
+      'IBOR and OIS curves bootstrapped as shapes, a funding curve per currency, and projection indexes discounted on funding — calibrated on margins or cross-currency basis swaps.',
+    icon: 'tabler:chart-line',
+  },
+  {
+    title: 'The instruments you quote',
+    description:
+      'Deposits (incl. ON/TN/SN), FRAs, futures, IRS, OIS, OIS FRAs, custom-date OIS, tenor-basis spreads, cross-currency basis and funding margins.',
+    icon: 'tabler:list-details',
+  },
+  {
+    title: 'Hagan-West interpolation',
+    description:
+      'Monotone-convex interpolation by default: continuous forwards, without the oscillations of a cubic spline.',
+    icon: 'tabler:math-function',
+  },
+  {
+    title: 'Central banks and turns',
+    description:
+      'Steps on central-bank meeting dates and one-night jumps at turn of month, quarter and year, so the short end of an OIS curve looks like the market.',
+    icon: 'tabler:calendar-event',
+  },
+  {
+    title: 'Swaps: IRS and OIS',
+    description:
+      'Fixed, floating and overnight-compounded legs, seasoned and accreting notionals, cross-currency legs with margin — par rates, PV and PV01 off the stripped curves.',
+    icon: 'tabler:arrows-exchange',
+  },
+  {
+    title: 'Inflation',
+    description:
+      'A CPI curve calibrated on zero-coupon inflation swaps, with index lag and monthly seasonality, priced against the same funding curves.',
+    icon: 'tabler:trending-up',
+  },
+];
+
+const trust = [
+  {
+    title: 'Every quote reprices',
+    description:
+      'After each bootstrap, every input instrument is repriced and the largest residual is reported. A curve that does not return its own inputs is a bug.',
+    icon: 'tabler:circle-check',
+  },
+  {
+    title: 'The model is written down',
+    description:
+      'The “shape + spread” multi-curve design is documented, including where it differs from discount-factor-ratio projection (a few basis points on a 3M OIS forward) and why.',
+    icon: 'tabler:book',
+  },
+  {
+    title: 'Portable C++20',
+    description:
+      'Standard C++20 and CMake, no Boost, built and tested on Linux (GCC, Clang) and Windows (MSVC).',
+    icon: 'tabler:code',
+  },
+  {
+    title: 'BSD-3 licence',
+    description:
+      'Use it, change it, ship it in a commercial product. The same permissive licence as much of the quant-library world.',
+    icon: 'tabler:license',
+  },
+];
+
+const actions = [
+  ...(openSource.repoUrl ? [{ label: 'View on GitHub', href: openSource.repoUrl, variant: 'primary' as const }] : []),
+  ...(openSource.docsUrl ? [{ label: 'Read the documentation', href: openSource.docsUrl, variant: 'ghost' as const }] : []),
+  { label: 'Book 30 minutes', href: '/contact', variant: (openSource.repoUrl ? 'ghost' : 'primary') as 'ghost' | 'primary' },
+];
+---
+
+<Layout
+  title="Open source — the NitroX rates library"
+  description="The NitroX rates library, open source under BSD-3: a multi-curve IBOR/OIS stripper, IRS and OIS swap pricing and inflation, in portable C++20."
+  lang="en"
+  path="/finance/open-source"
+>
+  <Hero
+    tagline="Open source"
+    title="Our yield-curve stripper and swap pricer, open source."
+    subtitle="The rates core of the NitroX library — multi-curve IBOR and OIS stripping, IRS and OIS swaps, and inflation — published under BSD-3. Written by a former head of the swaps desk, in portable C++20."
+    actions={actions}
+  />
+
+  <Section
+    tagline="What is in it"
+    title="Rates and inflation, end to end"
+    subtitle="From market quotes to discount and projection curves, and from curves to swap prices and risk."
+  >
+    <Features items={contents} columns={3} />
+    <p class="mt-8 max-w-3xl text-muted">
+      This release covers rates and inflation only. Options and volatility, credit, Hull-White exotics and the
+      Excel add-in are not part of it.
+    </p>
+  </Section>
+
+  <Section surface tagline="Built to be checked" title="Code you can read and verify">
+    <Features items={trust} columns={2} />
+  </Section>
+
+  <Section
+    tagline="Why we publish it"
+    title="A library you can read is better evidence than anything we could say about it"
+    subtitle="If you need help with it — curve set-up for your market, integration into your systems, or an independent validation against your own — that is work we do."
+  >
+    <p>
+      <a href="/finance/quant-risk" class="font-medium text-primary hover:underline">Quant &amp; risk consulting →</a>
+    </p>
+  </Section>
+
+  <CTA
+    title="Using it, or thinking about it?"
+    subtitle="Thirty minutes to talk through your curves and your swaps. No commitment and no charge."
+    actions={[{ label: 'Book 30 minutes', href: '/contact', variant: 'primary' }]}
+  />
+</Layout>

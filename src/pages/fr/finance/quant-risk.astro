@@ -4,6 +4,12 @@ import Hero from '~/components/Hero.astro';
 import Section from '~/components/Section.astro';
 import Features from '~/components/Features.astro';
 import CTA from '~/components/CTA.astro';
+import { openSource } from '~/data/open-source';
+
+// Shown only once the library repo is public (src/data/open-source.ts).
+const openSourceLink = openSource.live
+  ? '<br /><a href="/fr/finance/open-source" class="text-primary hover:underline">Le cœur taux est en open source →</a>'
+  : '';
 
 /*
   /fr/finance/quant-risk. Ce qui est dit de la bibliothèque se limite à ce que sa
@@ -62,7 +68,7 @@ const proof = [
   {
     title: 'Nous avons écrit la nôtre',
     description:
-      'Une bibliothèque C++ de valorisation de dérivés de taux et de crédit, avec 160 fonctions Excel, licenciée à des clients. Courbes, swaps, options, crédit — le terrain même que nous revoyons pour vous.',
+      'Une bibliothèque C++ de valorisation de dérivés de taux et de crédit, avec 160 fonctions Excel, licenciée à des clients. Courbes, swaps, options, crédit — le terrain même que nous revoyons pour vous.' + openSourceLink,
     icon: 'tabler:books',
   },
   {
