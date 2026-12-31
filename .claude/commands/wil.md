@@ -47,7 +47,7 @@ per the work-in-worktree rule), never the primary checkout:
    must never collide with an existing one.
 4. Commit (`docs(task): triage Inbox → B<lo>–B<hi>`), push, `gh pr create`, then
    **squash-merge immediately** — this is a docs-only TASK.md change, allowed to merge without
-   waiting for Gemini per the PR-first doc carve-out. **Never `gh pr merge --auto`.** If the
+   waiting for the review per the PR-first doc carve-out. **Never `gh pr merge --auto`.** If the
    merge **conflicts** (a concurrent triage won the race), re-pull, renumber from the new max,
    repush, and merge again.
 5. Remove the worktree + delete the branch (local and remote).
