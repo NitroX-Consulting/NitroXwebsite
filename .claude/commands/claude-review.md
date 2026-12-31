@@ -83,19 +83,11 @@ The exact reply *"No material issues found."* means: skip to **Step 6** and merg
 ```bash
 BR=$(gh pr view $PR --repo "$REPO" --json headRefName -q .headRefName)
 git fetch origin "$BR"
-# Reason: a PR opened in this session is usually already checked out in its own worktree,
-# and git refuses to check a branch out twice. Reuse it when it exists.
-# (no awk field variables here: a slash command replaces dollar-digit tokens with its arguments)
-WT=$(git worktree list --porcelain | grep -B2 -x "branch refs/heads/$BR" | sed -n 's/^worktree //p')
-if [ -n "$WT" ]; then
-  CREATED_WT=0
-  git -C "$WT" status --porcelain   # must be empty, else stop and ask
-  git -C "$WT" pull --ff-only origin "$BR"
-else
-  CREATED_WT=1
-  WT="$(git rev-parse --show-toplevel)-wt-review-fix"
-  git worktree add --detach "$WT" "origin/$BR"   # never a stale local branch ref
-fi
+# Reason: always a FRESH detached worktree owned by this command. Never reuse the
+# authoring session's worktree or the primary checkout: reusing one could pick up its
+# uncommitted work and push it unreviewed, and Step 7 would then delete it.
+WT="$(git rev-parse --show-toplevel)-wt-review-fix-$PR"
+git worktree add --detach "$WT" "origin/$BR"
 ```
 
 Apply each **Fix** there, matching surrounding style, scoped to what the review raised.
@@ -118,7 +110,7 @@ gh pr comment $PR --repo "$REPO" --body "<n>. <finding> — not applied: <reason
 Then commit and push to the **same** PR branch (from `$WT`) with the repo's commit trailer:
 
 ```bash
-git add -A
+git add <only the files you changed for the fixes>   # never -A
 git commit -m "fix(review): address Claude review on #$PR
 
 <one line per fix>"
@@ -136,12 +128,13 @@ verify with `gh pr view $PR --repo "$REPO" --json state,mergedAt`, then `git pus
 
 ## Step 7 — Clean up
 
-Remove the worktree whichever way it was obtained (the branch is merged), then the branch:
+Remove only the worktree this command created, then the remote branch if the merge left it.
+Leave any local branch alone if another worktree still has it checked out (that is the
+authoring session's; it can be deleted from there).
 
 ```bash
-git worktree remove "$WT" --force
-git branch -D "$BR" 2>/dev/null
-git ls-remote --heads origin "$BR"   # expect empty
+git worktree remove "$WT" --force          # the detached -wt-review-fix-<PR> from Step 3
+git ls-remote --heads origin "$BR"         # expect empty
 ```
 
 ## Report
